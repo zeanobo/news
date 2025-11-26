@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<head></head>
+<body> جرائم بن سلمان العميل و فقر الشعب</body>
+    
+<div> <h1> انقطاع الضمان الاجتماعي</h1></div>
+<div>القاتل المجرم</div>
+<a href="https://www.youtube.com/watch?v=pvMN-BE8eDM"> <h1>فيديو بكاء الطعاوسة</h1> </a>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdV-1_vRN4p8Qt8kUVcFZ7pz0nM0AaTuPkwA&s"width = "500" height= "500" alt="صورة الكلب">
+
+<div style="background-color: hsl(194, 84%, 43%); border: 4px #ec850f solid;">
+<img src="imags/mail.png" /> </div>
+ <button>تسجيل الدخول</button>
+ 
+ <div> oooo <padding class="right"></padding></div>
+<p>hi</p>
+<p>My cat is very <strong>stuiupd</strong> </p>
+
+<input type="text">
+
+<div><img src="" alt="صورة الدون"></div>
+<input type="text" disabled="disabled" />
+<a href=https://www.mozilla.org/>favorite website</a>
+
+<p id="noWhitespace">Dogs are 
+    
+    silly.</p>
+
+<p id="whitespace">Dogs
+    are
+        
+    حsilly.</p>
+   
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="utf-8">
+    <title>موقع اخباري </title>
+    
+    <link rel="stylesheet" href="styles.css">
+    
+
+<dl>
+  <dt>aside</dt>
+  <dd>
+    In drama, where a character shares a comment only with the audience for
+    humorous or dramatic effect. This is usually a feeling, thought, or piece of
+    additional background information.
+  </dd>
+  <dd>
+    In writing, a section of content that is related to the current topic, but
+    doesn't fit directly into the main flow of content so is presented nearby
+    (often in a box off to the side.)
+  </dd>
+</dl>
+
+<blockquote>
+    <p>السعادة ليست شيئاً جاهزاً. إنها تأتي من أفعالك.</p>
+</blockquote>
+<address>Chris Mills, Manchester, The Grim North, UK</address>
+
+<p>My birthday is on the 25<sup>th</sup> of May 2001.</p>
+<p>
+  Caffeine's chemical formula is
+  C<sub>8</sub>H<sub>10</sub>N<sub>4</sub>O<sub>2</sub>.
+</p>
+<p>If x<sup>2</sup> is 9, x must equal 3 or -3.</p>
+g <sup>3</sup>             t<sub>h</sub>
+<p>لتغيير لون النص، استخدم الخاصية <code>color: blue;</code> في CSS.</p>
+
+<p>
+    بعد تنفيذ البرنامج بنجاح، ستلاحظ ظهور رسالة الترحيب القياسية في سطر الأوامر:
+    <br>
+    <samp>Welcome, initializing system v2.3...</samp>
+    <br>
+    هذه الرسالة تشير إلى أن النظام بدأ العمل بشكل صحيح.
+
+    <video controls>
+  <source src="https://youtu.be/z2DMiJtwkQk?si=I_SP0hCooMyTjpnP" type="video/mp4" />
+  <source src="https://youtu.be/z2DMiJtwkQk?si=I_SP0hCooMyTjpnP" type="video/webm" />
+  <track kind="subtitles" src="subtitles_es.vtt" srclang="es" label="Spanish" />
+</video>
+
+<button id="my-button">اضغط هنا للتجربة</button>
+
+<script>
+const btn = document.getElementById('my-button');
+</script>
+
+<label for="nameInput">أدخل اسمك:</label>
+<input type="text" id="nameInput" placeholder="اكتب هنا...">
+
+<p>النص المكتوب: <span id="output">لا شيء بعد.</span></p>
+
+<script src="script.js"></script>
+
+<input type="text" id="nameInput" placeholder="أدخل اسمك">
+<button id="sendButton">إرسال البيانات</button>
+
+<script src="script.js"></script>
+<script>
+// 1. تحديد العناصر
+const inputElement = document.getElementById('nameInput');
+const sendButton = document.getElementById('sendButton');
+
+// 2. تعريف دالة الإرسال (Async function لتسهيل التعامل مع الـ fetch)
+async function sendDataToServer() {
+    
+    // أ. الجلب: استخراج القيمة من حقل الإدخال
+    const userData = inputElement.value; 
+
+    // تحقق أساسي لعدم إرسال حقل فارغ
+    if (!userData) {
+        alert("الرجاء إدخال اسم المستخدم قبل الإرسال.");
+        return; // توقف عن التنفيذ
+    }
+
+    // ب. التغليف: وضع البيانات في كائن وتحويلها إلى JSON
+    const dataToSend = { 
+        username: userData, 
+        timeSent: new Date().toISOString()
+    };
+    const jsonPayload = JSON.stringify(dataToSend);
+
+    // ج. الإرسال: استخدام fetch() لإرسال طلب POST
+    try {
+        const response = await fetch('http://localhost:3000/api/save-user', { // ⚠️ يجب أن يكون هذا عنوان سيرفرك
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: jsonPayload 
+        });
+
+        // د. معالجة الرد
+        const result = await response.json();
+
+        if (response.ok) { // إذا كان الرد 200-299
+            alert(`نجاح! تم استقبال الاسم: ${result.username} في السيرفر.`);
+            inputElement.value = ''; // مسح الحقل بعد النجاح
+        } else {
+            alert(`فشل الإرسال: ${result.message || 'حدث خطأ في السيرفر'}`);
+        }
+
+    } catch (error) {
+        // يتم تفعيل هذا الجزء إذا فشل الاتصال بالشبكة
+        console.error('فشل الاتصال:', error);
+        alert('فشل الاتصال بالسيرفر. تأكد من تشغيل السيرفر.');
+    }
+}
+
+// 3. ربط الدالة بحدث النقر على الزر
+sendButton.addEventListener('click', sendDataToServer);
